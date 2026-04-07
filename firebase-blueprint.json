@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and subscription data",
+      "type": "object",
+      "properties": {
+        "ganhos": { "type": "number", "description": "Total earnings" },
+        "cliques": { "type": "number", "description": "Total clicks" },
+        "expira": { "type": "number", "description": "Subscription expiration timestamp" },
+        "ativo": { "type": "boolean", "description": "Whether the user is active" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "email": { "type": "string", "format": "email", "description": "User email" }
+      },
+      "required": ["ganhos", "cliques", "expira", "ativo", "role", "email"]
+    },
+    "History": {
+      "title": "History",
+      "description": "Earnings history record",
+      "type": "object",
+      "properties": {
+        "data": { "type": "number", "description": "Timestamp of the earning" },
+        "valor": { "type": "number", "description": "Amount earned" }
+      },
+      "required": ["data", "valor"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User document"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "History",
+      "description": "User earnings history"
+    }
+  }
+}
